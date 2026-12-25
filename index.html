@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مناقشة المشاريع النهائية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">▦</div>
+  <div>
+    <h1>مناقشة المشاريع النهائية</h1>
+    <p>احجز موعد مناقشة مشروعك مع محاضر المساق.</p>
+  </div>
+</header>
+
+<nav class="steps-nav">
+  <div class="pill" id="pill-course"><span>1</span> المساق</div>
+  <div class="pill" id="pill-lecturer"><span>2</span> المحاضر</div>
+  <div class="pill" id="pill-day"><span>3</span> اليوم</div>
+  <div class="pill" id="pill-slot"><span>4</span> الموعد</div>
+</nav>
+
+<main>
+  <section id="step-course" class="step panel active">
+    <h2>اختر المساق</h2>
+    <p class="sub">المساقات المتاحة لمناقشة المشاريع النهائية.</p>
+    <div id="courseList" class="grid2"></div>
+  </section>
+
+  <section id="step-lecturer" class="step panel">
+    <h2>اختر المحاضر</h2>
+    <p class="sub" id="lecturerSub"></p>
+    <div id="lecturerList" class="grid2"></div>
+    <button class="back" onclick="goStep('course')">العودة إلى المساقات</button>
+  </section>
+
+  <section id="step-day" class="step panel">
+    <h2>اختر يوم المناقشة</h2>
+    <p class="sub" id="daySub"></p>
+    <div id="dayList" class="grid2"></div>
+    <button class="back" onclick="goStep('lecturer')">العودة إلى المحاضرين</button>
+  </section>
+
+  <section id="step-slot" class="step panel">
+    <h2>اختر موعد المناقشة</h2>
+    <p class="sub" id="slotSub"></p>
+    <div class="slot-layout">
+      <div class="slots-side">
+        <div class="slots-head">
+          <b>الفترات الزمنية</b><small>20 دقيقة لكل فترة</small>
+        </div>
+        <div id="slotList" class="slots"></div>
+        <p class="legend">
+          <span class="dot free"></span> متاح
+          <span class="dot taken"></span> محجوز
+          <span class="dot brk"></span> استراحة
+        </p>
+        <button class="back" onclick="goStep('day')">العودة إلى الأيام</button>
+      </div>
+
+      <div class="form-side">
+        <div id="placeholder" class="placeholder">
+          <div class="clock">🕐</div>
+          <h3>اختر فترة متاحة</h3>
+          <p>سيظهر نموذج تسجيل بيانات الطالب هنا.</p>
+        </div>
+
+        <form id="bookingForm" class="hidden" novalidate>
+          <h3>بيانات الطالب</h3>
+          <div class="chosen"><span>الموعد المختار</span><b id="chosenTime"></b></div>
+
+          <label>الاسم الكامل، إلزامي</label>
+          <input id="fName" type="text" required minlength="3" maxlength="100"
+                 pattern="[A-Za-z\u0600-\u06FF ]+" placeholder="أحمد محمد علي">
+          <small class="err" id="eName"></small>
+
+          <label>الرقم الجامعي، إلزامي</label>
+          <input id="fId" type="text" required pattern="[0-9]{8}" maxlength="8"
+                 placeholder="20260001">
+          <small class="err" id="eId"></small>
+
+          <label>البريد الإلكتروني، إلزامي</label>
+          <input id="fEmail" type="email" required maxlength="100"
+                 placeholder="student@example.com">
+          <small class="err" id="eEmail"></small>
+
+          <label>عنوان المشروع، إلزامي</label>
+          <input id="fTitle" type="text" required minlength="5" maxlength="100"
+                 placeholder="نظام إدارة المكتبة">
+          <small class="err" id="eTitle"></small>
+
+          <button type="submit" class="confirm">تأكيد الحجز</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="step-done" class="step panel">
+    <div class="success">
+      <h2>🎉 تم الحجز بنجاح</h2>
+      <p id="doneText"></p>
+      <button class="confirm" onclick="restart()">حجز موعد جديد</button>
+    </div>
+  </section>
+</main>
+
+<footer>تطبيق تعليمي، البيانات محفوظة محليًا في هذا المتصفح فقط.</footer>
+<script src="script.js"></script>
+</body>
+</html>
